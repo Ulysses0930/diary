@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>链接导航 - 我的秘密基地</title>
+    <style>
+        /* 1. 全局基础样式 */
+        body {
+            background-color: #1a1a1a; 
+            color: #d3d3d3; 
+            font-family: "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 2. 顶部导航栏 */
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 15px 0; 
+            text-align: center;
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            border-bottom: 1px solid #333;
+        }
+        .navbar a {
+            color: #a0a0a0; 
+            text-decoration: none; 
+            font-size: 18px;
+            margin: 0 15px; 
+            padding: 8px 15px; 
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .navbar a:hover, .navbar a.active { 
+            background-color: #e73c7e; 
+            color: #ffffff;
+        }
+
+        /* 3. 内容区域样式 */
+        .content {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            line-height: 1.8;
+            background-color: rgba(255, 255, 255, 0.03); /* 极暗的底色 */
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        /* ================= 4. 核心：卡片式链接样式 ================= */
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* 卡片之间的间距 */
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            background-color: #222; /* 卡片底色 */
+            padding: 20px 25px;
+            border-radius: 10px;
+            text-decoration: none; /* 去掉下划线 */
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        /* 鼠标悬停时的发光效果 */
+        .link-card:hover {
+            background-color: #2a2a2a;
+            border-color: #e73c7e; /* 边框变成霓虹粉 */
+            transform: translateX(10px); /* 鼠标放上去，卡片向右滑动一小段 */
+            box-shadow: 0 5px 15px rgba(231, 60, 126, 0.15); /* 粉色微光阴影 */
+        }
+
+        .link-icon {
+            font-size: 30px;
+            margin-right: 20px;
+        }
+
+        .link-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .link-title {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .link-desc {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .link-card:hover .link-desc {
+            color: #bbb; /* 悬停时描述文字也变亮一点 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <a href="index.html">📔 日记本</a>
+        <a href="funny.html">😂 开心一刻</a>
+        <a href="ghost.html">👻 鬼故事</a>
+        <a href="links.html" class="active">🔗 链接导航</a>
+        <a href="write.html">✍️ 随便打点字吧</a>
+    </nav>
+
+    <!-- 页面主体内容 -->
+    <div class="content">
+        <h1>🔗 链接导航</h1>
+        <p class="subtitle">这里收集了我常去的地方和好玩的网站</p>
+        
+        <!-- 链接卡片列表 -->
+        <div class="link-list">
+
+            <!-- 第 1 个链接：外部网站 -->
+            <a href="https://www.bilibili.com" target="_blank" class="link-card">
+                <div class="link-icon">📺</div>
+                <div class="link-info">
+                    <div class="link-title">哔哩哔哩 (B站)</div>
+                    <div class="link-desc">看视频、找乐子的首选之地</div>
+                </div>
+            </a>
+
+            <!-- 第 2 个链接：外部网站 -->
+            <a href="https://github.com/Ulysses0930" target="_blank" class="link-card">
+                <div class="link-icon">🐱</div>
+                <div class="link-info">
+                    <div class="link-title">我的 GitHub</div>
+                    <div class="link-desc">存放代码和这个网站的地方</div>
+                </div>
+            </a>
+
+            <!-- 第 3 个链接：内部页面（你自己的网站） -->
+            <a href="diary-01.html" class="link-card">
+                <div class="link-icon">📓</div>
+                <div class="link-info">
+                    <div class="link-title">第一篇日记直达</div>
+                    <div class="link-desc">不用点图标，直接跳转到第一篇日记</div>
+                </div>
+            </a>
+
+            <!-- 第 4 个链接：点击下载原神 (跳转至官方下载页) -->
+            <a href="https://ys.mihoyo.com/cloud/#/" target="_blank" class="link-card">
+                <div class="link-icon">🎮</div>
+                <div class="link-info">
+                    <div class="link-title">点击下载原神</div>
+                    <div class="link-desc">前往官方下载页，获取最新客户端</div>
+                </div>
+            </a>
+
+            <!-- ⚠️ 怎么添加你自己的链接？复制上面任意一个 <a>...</a> 块，改掉里面的 href、图标、标题和描述即可！ -->
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>随便打点字吧 - 我的日记本</title>
+    <style>
+        /* ================= 1. 全局基础与暗黑背景 ================= */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #0d0d0d; /* 极暗的纯黑底色 */
+            color: #d4d4d4; /* 默认字体设为柔和的灰白色，不刺眼 */
+            min-height: 100vh;
+        }
+
+        /* --- 顶部导航栏 --- */
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.9); /* 导航栏稍微亮一点的暗色 */
+            padding: 15px 0; 
+            text-align: center;
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            border-bottom: 1px solid #333;
+        }
+        .navbar a {
+            color: #a0a0a0; 
+            text-decoration: none; 
+            font-size: 18px;
+            margin: 0 15px; 
+            padding: 8px 15px; 
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        /* 导航栏悬停和当前页面高亮用霓虹粉，在黑底上很亮眼 */
+        .navbar a:hover, .navbar a.active { 
+            background-color: #e73c7e; 
+            color: #ffffff;
+        }
+
+        /* --- 编辑器容器 --- */
+        .editor-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 40px;
+            /* 暗黑风格下的毛玻璃背景 */
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: #ffffff;
+            text-align: center;
+            margin-top: 0;
+            letter-spacing: 2px;
+        }
+
+        /* --- 输入框 --- */
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 20px;
+            font-size: 16px;
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            border: 1px solid #333;
+            border-radius: 12px;
+            background: #141414; /* 比背景稍亮一点点，形成层次 */
+            color: #e0e0e0; /* 输入的文字是灰白色 */
+            outline: none;
+            resize: none;
+            box-sizing: border-box;
+            transition: border 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #e73c7e; /* 打字时边框变成霓虹粉 */
+            box-shadow: 0 0 10px rgba(231, 60, 126, 0.2);
+        }
+
+        textarea::placeholder {
+            color: #666; /* 提示文字的暗灰色 */
+        }
+
+        /* --- 按钮区域 --- */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+        }
+
+        .btn-save {
+            background-color: #e73c7e; /* 霓虹粉保存按钮 */
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.3);
+        }
+
+        .btn-clear {
+            background-color: #333;
+            color: #ccc;
+        }
+
+        /* --- 提示信息 --- */
+        .status-msg {
+            text-align: center;
+            color: #e73c7e; /* 提示文字用粉色 */
+            margin-top: 20px;
+            font-size: 14px;
+            height: 20px;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <a href="index.html">📔 日记本</a>
+        <a href="funny.html">😂 开心一刻</a>
+        <a href="ghost.html">👻 鬼故事</a>
+        <a href="links.html">🔗 链接导航</a>
+        <a href="write.html" class="active">✍️ 随便打点字吧</a>
+    </nav>
+
+    <!-- 编辑器主体 -->
+    <div class="editor-container">
+        <h2>✍️ 深夜沉思</h2>
+        <textarea id="diary-input" placeholder="在这里敲下你的碎碎念... (点击保存后，文字会存在你的浏览器里)"></textarea>
+        
+        <div class="button-group">
+            <button class="btn-clear" onclick="clearDiary()">清空文本框</button>
+            <button class="btn-save" onclick="saveDiary()">保存文字</button>
+        </div>
+        
+        <div class="status-msg" id="status-msg"></div>
+    </div>
+
+    <!-- 魔法脚本 -->
+    <script>
+        // 安全检查：如果没在首页登录过，说明是直接访问的这个页面，稍微提示一下
+        window.onload = function() {
+            if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+                const msg = document.getElementById('status-msg');
+                msg.innerText = "⚠️ 提示：你似乎没有在首页输入暗号哦。";
+                msg.style.color = "#f39c12"; // 警告用橙黄色
+            }
+            // 加载之前保存在本地浏览器里的文字
+            const savedText = localStorage.getItem('myRandomText');
+            if (savedText) {
+                document.getElementById('diary-input').value = savedText;
+            }
+        };
+
+        // 保存文字
+        function saveDiary() {
+            const text = document.getElementById('diary-input').value;
+            const msg = document.getElementById('status-msg');
+            
+            if (text.trim() === "") {
+                msg.innerText = "❌ 字都没打，保存个寂寞！";
+                msg.style.color = "#ff4757";
+                return;
+            }
+            
+            // 存入浏览器的 LocalStorage
+            localStorage.setItem('myRandomText', text);
+            
+            msg.innerText = "✅ 保存成功！下次打开还在。";
+            msg.style.color = "#23d5ab"; // 成功用绿色
+            
+            // 3秒后清除提示
+            setTimeout(() => {
+                msg.innerText = "";
+            }, 3000);
+        }
+
+        // 清空文字
+        function clearDiary() {
+            const msg = document.getElementById('status-msg');
+            if(confirm("确定要清空文本框吗？清空后记得点保存，不然下次刷新又出来了哦。")) {
+                document.getElementById('diary-input').value = "";
+                msg.innerText = "已清空，请点击保存生效。";
+                msg.style.color = "#aaa";
+            }
+        }
+    </script>
+</body>
+</html>

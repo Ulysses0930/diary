@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>鬼故事 - 我的秘密基地</title>
+    <style>
+        /* 1. 全局基础样式 */
+        body {
+            background-color: #1a1a1a; /* 鬼故事板块用暗黑背景，有氛围 */
+            color: #d3d3d3; /* 字体灰白色 */
+            font-family: "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 2. 顶部导航栏 */
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.9); /* 导航栏稍微亮一点的暗色 */
+            padding: 15px 0; 
+            text-align: center;
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            border-bottom: 1px solid #333;
+        }
+        .navbar a {
+            color: #a0a0a0; 
+            text-decoration: none; 
+            font-size: 18px;
+            margin: 0 15px; 
+            padding: 8px 15px; 
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        /* 导航栏悬停和当前页面高亮用霓虹粉，在黑底上很亮眼 */
+        .navbar a:hover, .navbar a.active { 
+            background-color: #e73c7e; 
+            color: #ffffff;
+        }
+
+        /* 3. 内容区域样式 */
+        .content {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.8;
+            background-color: rgba(255, 255, 255, 0.05); /* 极暗的底色 */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <a href="index.html">📔 日记本</a>
+        <a href="funny.html">😂 开心一刻</a>
+        <!-- 当前在鬼故事页面，所以加上 active 类名让它高亮 -->
+        <a href="ghost.html" class="active">👻 鬼故事</a>
+        <a href="links.html">🔗 链接导航</a>
+        <a href="write.html">✍️ 随便打点字吧</a>
+    </nav>
+
+    <!-- 页面主体内容 -->
+    <div class="content">
+        <h1>👻 鬼故事板块</h1>
+        <p>欢迎来到深夜档。在这里，你可以写下那些让人后背发凉的故事……</p>
+        <p>（把你的故事文字写在这里）</p>
+    </div>
+
+</body>
+</html>
